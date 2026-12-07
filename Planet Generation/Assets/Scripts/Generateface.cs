@@ -12,22 +12,30 @@ public class Generateface: MonoBehaviour
     Vector3[] vertices;
     int[] triangles;
     Color[] colors;
+    bool dirty = true;
 
     public Gradient gradient;
 
-    // Start is called before the first frame update
     void Start()
     {
         mesh = new Mesh();
         GetComponent<MeshFilter>().mesh = mesh;
-        
     }
 
-    // Update is called once per frame
+    // Inspector changes mark the mesh for a rebuild instead of rebuilding every frame.
+    void OnValidate()
+    {
+        resolution = Mathf.Max(1, resolution);
+        dirty = true;
+    }
+
     void Update()
     {
+        if (!dirty || mesh == null)
+            return;
         CreateShape();
         UpdateMesh();
+        dirty = false;
     }
     private void UpdateMesh()
     {

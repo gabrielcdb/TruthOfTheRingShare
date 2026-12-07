@@ -43,9 +43,12 @@ public static class Noise {
 					frequency *= lacunarity;
 				}
 
+				// Two independent checks: with "else if", the first sample only ever
+				// updated the max, so the min could be wrong on monotonic maps.
 				if (noiseHeight > maxNoiseHeight) {
 					maxNoiseHeight = noiseHeight;
-				} else if (noiseHeight < minNoiseHeight) {
+				}
+				if (noiseHeight < minNoiseHeight) {
 					minNoiseHeight = noiseHeight;
 				}
 				noiseMap [x, y] = noiseHeight;

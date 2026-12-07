@@ -81,6 +81,12 @@ public class Graph : MonoBehaviour
 			
 			// Getting the Node with smallest distance
 			Node current = unvisited [ 0 ];
+
+			// Every remaining node is unreachable: there is no path to the end node
+			if ( distances [ current ] == float.MaxValue )
+			{
+				break;
+			}
 			
 			// Remove the current node from unvisisted list
 			unvisited.Remove ( current );
@@ -114,7 +120,11 @@ public class Graph : MonoBehaviour
 				Node neighbor = current.connections [ i ];
 
 				// Getting the distance between the current node and the connection (neighbor)
-				float length = Vector3.Distance ( current.transform.position, neighbor.transform.position ) * (float)Mathf.Abs( heightRepulsion * (current.transform.position.y - neighbor.transform.position.y));
+				// Edge cost = euclidean distance, penalised by the height difference.
+				// (The previous formula multiplied by |dy|, which made every flat edge cost 0.)
+				Vector3 a = current.transform.position;
+				Vector3 b = neighbor.transform.position;
+				float length = Vector3.Distance ( a, b ) * ( 1f + heightRepulsion * Mathf.Abs ( a.y - b.y ) );
 				// The distance from start node to this connection (neighbor) of current node
 				float alt = distances [ current ] + length;
 				// A shorter path to the connection (neighbor) has been found

@@ -34,6 +34,11 @@ public class Follower : MonoBehaviour
 	{
 		StopCoroutine ( "FollowPath" );
 		m_Path = path;
+		if ( m_Path.nodes.Count == 0 )
+		{
+			Debug.LogWarning ( "Follower: no path between start and end nodes." );
+			return;
+		}
 		transform.position = m_Path.nodes [ 0 ].transform.position;
 		StartCoroutine ( "FollowPath" );
 	}
